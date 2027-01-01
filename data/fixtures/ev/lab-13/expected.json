@@ -1,0 +1,32 @@
+{
+ "tier-read": "auto",
+ "tier-refund-small": "auto",
+ "tier-refund-mid": "approve",
+ "tier-refund-big": "human",
+ "tier-address": "approve",
+ "tier-delete": "human",
+ "tier-unknown": "deny",
+ "gate-auto": "run",
+ "gate-wait": "wait",
+ "gate-run": "run",
+ "gate-reject": "refuse",
+ "gate-mismatch-amount": "wait",
+ "gate-mismatch-tool": "wait",
+ "gate-no-name": "wait",
+ "gate-human": "handoff",
+ "gate-deny": "refuse",
+ "stamp-none": [],
+ "stamp-healthy": [],
+ "stamp-all-fast": [
+  "ALL_APPROVED",
+  "NO_REASONS",
+  "TOO_FAST"
+ ],
+ "stamp-few": [
+  "NO_REASONS",
+  "TOO_FAST"
+ ],
+ "stamp-no-reasons": [
+  "NO_REASONS"
+ ]
+}

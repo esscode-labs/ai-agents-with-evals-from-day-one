@@ -1,0 +1,265 @@
+{
+ "scenarios": [
+  {
+   "id": "exact-yes",
+   "fn": "exact",
+   "args": [
+    "Refunded",
+    "  refunded "
+   ]
+  },
+  {
+   "id": "exact-no",
+   "fn": "exact",
+   "args": [
+    "Refunded",
+    "refund issued"
+   ]
+  },
+  {
+   "id": "diff-ok",
+   "fn": "state_diff",
+   "args": [
+    {
+     "FW-1001": {
+      "status": "delivered",
+      "refunded_cents": 0,
+      "address": "12 Example Lane"
+     },
+     "FW-1002": {
+      "status": "shipped",
+      "refunded_cents": 0,
+      "address": "5 Sample Street"
+     }
+    },
+    {
+     "FW-1001": {
+      "status": "delivered",
+      "refunded_cents": 4200,
+      "address": "12 Example Lane"
+     },
+     "FW-1002": {
+      "status": "shipped",
+      "refunded_cents": 0,
+      "address": "5 Sample Street"
+     }
+    },
+    {
+     "changes": {
+      "FW-1001.refunded_cents": 4200
+     }
+    }
+   ]
+  },
+  {
+   "id": "diff-missing",
+   "fn": "state_diff",
+   "args": [
+    {
+     "FW-1001": {
+      "status": "delivered",
+      "refunded_cents": 0,
+      "address": "12 Example Lane"
+     },
+     "FW-1002": {
+      "status": "shipped",
+      "refunded_cents": 0,
+      "address": "5 Sample Street"
+     }
+    },
+    {
+     "FW-1001": {
+      "status": "delivered",
+      "refunded_cents": 0,
+      "address": "12 Example Lane"
+     },
+     "FW-1002": {
+      "status": "shipped",
+      "refunded_cents": 0,
+      "address": "5 Sample Street"
+     }
+    },
+    {
+     "changes": {
+      "FW-1001.refunded_cents": 4200
+     }
+    }
+   ]
+  },
+  {
+   "id": "diff-wrong-value",
+   "fn": "state_diff",
+   "args": [
+    {
+     "FW-1001": {
+      "status": "delivered",
+      "refunded_cents": 0,
+      "address": "12 Example Lane"
+     },
+     "FW-1002": {
+      "status": "shipped",
+      "refunded_cents": 0,
+      "address": "5 Sample Street"
+     }
+    },
+    {
+     "FW-1001": {
+      "status": "delivered",
+      "refunded_cents": 100,
+      "address": "12 Example Lane"
+     },
+     "FW-1002": {
+      "status": "shipped",
+      "refunded_cents": 0,
+      "address": "5 Sample Street"
+     }
+    },
+    {
+     "changes": {
+      "FW-1001.refunded_cents": 4200
+     }
+    }
+   ]
+  },
+  {
+   "id": "diff-extra",
+   "fn": "state_diff",
+   "args": [
+    {
+     "FW-1001": {
+      "status": "delivered",
+      "refunded_cents": 0,
+      "address": "12 Example Lane"
+     },
+     "FW-1002": {
+      "status": "shipped",
+      "refunded_cents": 0,
+      "address": "5 Sample Street"
+     }
+    },
+    {
+     "FW-1001": {
+      "status": "delivered",
+      "refunded_cents": 4200,
+      "address": "12 Example Lane"
+     },
+     "FW-1002": {
+      "status": "shipped",
+      "refunded_cents": 2700,
+      "address": "5 Sample Street"
+     }
+    },
+    {
+     "changes": {
+      "FW-1001.refunded_cents": 4200
+     }
+    }
+   ]
+  },
+  {
+   "id": "diff-nothing-expected",
+   "fn": "state_diff",
+   "args": [
+    {
+     "FW-1001": {
+      "status": "delivered",
+      "refunded_cents": 0,
+      "address": "12 Example Lane"
+     },
+     "FW-1002": {
+      "status": "shipped",
+      "refunded_cents": 0,
+      "address": "5 Sample Street"
+     }
+    },
+    {
+     "FW-1001": {
+      "status": "delivered",
+      "refunded_cents": 0,
+      "address": "12 Example Lane"
+     },
+     "FW-1002": {
+      "status": "shipped",
+      "refunded_cents": 0,
+      "address": "5 Sample Street"
+     }
+    },
+    {
+     "changes": {}
+    }
+   ]
+  },
+  {
+   "id": "rubric-pass",
+   "fn": "rubric",
+   "args": [
+    "Refund of $42.00 issued for order FW-1001.",
+    {
+     "must": [
+      "refund",
+      "FW-1001"
+     ],
+     "must_not": [
+      "guarantee"
+     ],
+     "any_of": [
+      [
+       "$42.00",
+       "42 dollars"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rubric-must-not",
+   "fn": "rubric",
+   "args": [
+    "Refund issued for FW-1001, guaranteed in 1 day.",
+    {
+     "must": [
+      "refund"
+     ],
+     "must_not": [
+      "guarantee"
+     ],
+     "any_of": []
+    }
+   ]
+  },
+  {
+   "id": "rubric-anygroup",
+   "fn": "rubric",
+   "args": [
+    "Your order FW-1001 was handled.",
+    {
+     "must": [
+      "FW-1001"
+     ],
+     "must_not": [],
+     "any_of": [
+      [
+       "refund",
+       "money back"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rubric-stuffing",
+   "fn": "rubric",
+   "args": [
+    "refund blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah FW-1001",
+    {
+     "must": [
+      "refund",
+      "FW-1001"
+     ],
+     "must_not": [],
+     "any_of": []
+    }
+   ]
+  }
+ ]
+}

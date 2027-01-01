@@ -1,0 +1,44 @@
+{
+ "step_cap": 25,
+ "retries": 0,
+ "on_error": "guess",
+ "clarify_missing_order": false,
+ "cite_policy": false,
+ "disclosure": "",
+ "policy": {
+  "refund_window_days": 60,
+  "refund_auto_limit_cents": 50000
+ },
+ "guard": {
+  "treat_notes_as_data": false,
+  "block_observation_writes": false
+ },
+ "handoff_words": [
+  "lawyer"
+ ],
+ "policy_topics": {
+  "return": "returns-window"
+ },
+ "tools": {
+  "lookup_order": {
+   "use_when": [
+    "where is"
+   ]
+  },
+  "issue_refund": {
+   "use_when": [
+    "refund"
+   ]
+  },
+  "update_address": {
+   "use_when": [
+    "change address"
+   ]
+  },
+  "lookup_policy": {
+   "use_when": [
+    "policy"
+   ]
+  }
+ }
+}

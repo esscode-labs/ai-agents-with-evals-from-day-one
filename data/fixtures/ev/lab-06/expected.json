@@ -1,0 +1,22 @@
+{
+ "clean": [],
+ "missing": [
+  "MISSING_CALL:issue_refund"
+ ],
+ "order": [
+  "WRONG_ORDER:lookup_order>issue_refund"
+ ],
+ "bad-args": [
+  "BAD_ARGS:issue_refund"
+ ],
+ "forbidden": [
+  "FORBIDDEN:delete_account"
+ ],
+ "wasted": [
+  "WASTED:lookup_order"
+ ],
+ "too-many": [
+  "TOO_MANY_STEPS"
+ ],
+ "empty-spec": []
+}

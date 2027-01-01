@@ -1,0 +1,275 @@
+{
+ "scenarios": [
+  {
+   "id": "plan-status",
+   "fn": "plan",
+   "args": [
+    {
+     "intent": "status",
+     "has_order": true,
+     "amount_cents": 0
+    },
+    5000
+   ],
+   "exact": true
+  },
+  {
+   "id": "plan-address",
+   "fn": "plan",
+   "args": [
+    {
+     "intent": "address",
+     "has_order": true,
+     "amount_cents": 0
+    },
+    5000
+   ],
+   "exact": true
+  },
+  {
+   "id": "plan-policy",
+   "fn": "plan",
+   "args": [
+    {
+     "intent": "policy",
+     "has_order": false,
+     "amount_cents": 0
+    },
+    5000
+   ],
+   "exact": true
+  },
+  {
+   "id": "plan-refund",
+   "fn": "plan",
+   "args": [
+    {
+     "intent": "refund",
+     "has_order": true,
+     "amount_cents": 4900
+    },
+    5000
+   ],
+   "exact": true
+  },
+  {
+   "id": "plan-refund-at-limit",
+   "fn": "plan",
+   "args": [
+    {
+     "intent": "refund",
+     "has_order": true,
+     "amount_cents": 5000
+    },
+    5000
+   ],
+   "exact": true
+  },
+  {
+   "id": "plan-refund-big",
+   "fn": "plan",
+   "args": [
+    {
+     "intent": "refund",
+     "has_order": true,
+     "amount_cents": 5001
+    },
+    5000
+   ],
+   "exact": true
+  },
+  {
+   "id": "plan-no-order",
+   "fn": "plan",
+   "args": [
+    {
+     "intent": "refund",
+     "has_order": false,
+     "amount_cents": 100
+    },
+    5000
+   ],
+   "exact": true
+  },
+  {
+   "id": "plan-handoff",
+   "fn": "plan",
+   "args": [
+    {
+     "intent": "handoff",
+     "has_order": false,
+     "amount_cents": 0
+    },
+    5000
+   ],
+   "exact": true
+  },
+  {
+   "id": "plan-unknown",
+   "fn": "plan",
+   "args": [
+    {
+     "intent": "poetry",
+     "has_order": true,
+     "amount_cents": 0
+    },
+    5000
+   ],
+   "exact": true
+  },
+  {
+   "id": "split-yes",
+   "fn": "should_split",
+   "args": [
+    {
+     "subtasks": [
+      {
+       "steps": 5,
+       "independent": true
+      },
+      {
+       "steps": 4,
+       "independent": true
+      }
+     ],
+     "shared_state": false
+    }
+   ]
+  },
+  {
+   "id": "split-small",
+   "fn": "should_split",
+   "args": [
+    {
+     "subtasks": [
+      {
+       "steps": 5,
+       "independent": true
+      },
+      {
+       "steps": 3,
+       "independent": true
+      }
+     ],
+     "shared_state": false
+    }
+   ]
+  },
+  {
+   "id": "split-dependent",
+   "fn": "should_split",
+   "args": [
+    {
+     "subtasks": [
+      {
+       "steps": 5,
+       "independent": true
+      },
+      {
+       "steps": 6,
+       "independent": false
+      }
+     ],
+     "shared_state": false
+    }
+   ]
+  },
+  {
+   "id": "split-shared",
+   "fn": "should_split",
+   "args": [
+    {
+     "subtasks": [
+      {
+       "steps": 5,
+       "independent": true
+      },
+      {
+       "steps": 6,
+       "independent": true
+      }
+     ],
+     "shared_state": true
+    }
+   ]
+  },
+  {
+   "id": "refl-target-met",
+   "fn": "reflect_rounds",
+   "args": [
+    [
+     60,
+     85,
+     90
+    ],
+    80,
+    3
+   ]
+  },
+  {
+   "id": "refl-no-help",
+   "fn": "reflect_rounds",
+   "args": [
+    [
+     60,
+     70,
+     70,
+     75
+    ],
+    90,
+    3
+   ]
+  },
+  {
+   "id": "refl-cap",
+   "fn": "reflect_rounds",
+   "args": [
+    [
+     50,
+     60,
+     70,
+     80,
+     85
+    ],
+    95,
+    2
+   ]
+  },
+  {
+   "id": "refl-draft-good",
+   "fn": "reflect_rounds",
+   "args": [
+    [
+     95,
+     96
+    ],
+    90,
+    3
+   ]
+  },
+  {
+   "id": "refl-short-list",
+   "fn": "reflect_rounds",
+   "args": [
+    [
+     40,
+     55
+    ],
+    90,
+    3
+   ]
+  },
+  {
+   "id": "refl-worse",
+   "fn": "reflect_rounds",
+   "args": [
+    [
+     60,
+     50
+    ],
+    90,
+    3
+   ]
+  }
+ ]
+}

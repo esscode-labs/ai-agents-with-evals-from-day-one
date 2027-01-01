@@ -1,0 +1,173 @@
+{
+ "scenarios": [
+  {
+   "id": "all-pass",
+   "fn": "summarize",
+   "args": [
+    {
+     "a": {
+      "category": "refund",
+      "results": [
+       true,
+       true,
+       true
+      ]
+     },
+     "b": {
+      "category": "status",
+      "results": [
+       true,
+       true,
+       true
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mixed",
+   "fn": "summarize",
+   "args": [
+    {
+     "a": {
+      "category": "refund",
+      "results": [
+       true,
+       false,
+       true
+      ]
+     },
+     "b": {
+      "category": "status",
+      "results": [
+       false,
+       false,
+       false
+      ]
+     },
+     "c": {
+      "category": "status",
+      "results": [
+       true,
+       true,
+       true
+      ]
+     },
+     "d": {
+      "category": "refund",
+      "results": [
+       true,
+       true,
+       false
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "flaky-only",
+   "fn": "summarize",
+   "args": [
+    {
+     "a": {
+      "category": "refund",
+      "results": [
+       true,
+       false
+      ]
+     },
+     "b": {
+      "category": "refund",
+      "results": [
+       false,
+       true
+      ]
+     },
+     "c": {
+      "category": "refund",
+      "results": [
+       true,
+       true
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "single-run",
+   "fn": "summarize",
+   "args": [
+    {
+     "a": {
+      "category": "refund",
+      "results": [
+       true
+      ]
+     },
+     "b": {
+      "category": "refund",
+      "results": [
+       false
+      ]
+     },
+     "c": {
+      "category": "policy",
+      "results": [
+       true
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rounding",
+   "fn": "summarize",
+   "args": [
+    {
+     "a": {
+      "category": "refund",
+      "results": [
+       true,
+       true,
+       false
+      ]
+     },
+     "b": {
+      "category": "refund",
+      "results": [
+       true,
+       true,
+       true
+      ]
+     },
+     "c": {
+      "category": "refund",
+      "results": [
+       false,
+       false,
+       false
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "one-case",
+   "fn": "summarize",
+   "args": [
+    {
+     "a": {
+      "category": "refund",
+      "results": [
+       false,
+       true,
+       true,
+       true,
+       false
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

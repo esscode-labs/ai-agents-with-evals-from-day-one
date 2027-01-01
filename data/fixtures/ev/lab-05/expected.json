@@ -1,0 +1,37 @@
+{
+ "exact-yes": true,
+ "exact-no": false,
+ "diff-ok": [],
+ "diff-missing": [
+  "MISSING:FW-1001.refunded_cents"
+ ],
+ "diff-wrong-value": [
+  "MISSING:FW-1001.refunded_cents"
+ ],
+ "diff-extra": [
+  "EXTRA:FW-1002.refunded_cents"
+ ],
+ "diff-nothing-expected": [],
+ "rubric-pass": {
+  "score": 100,
+  "failed": []
+ },
+ "rubric-must-not": {
+  "score": 66,
+  "failed": [
+   "must_not:guarantee"
+  ]
+ },
+ "rubric-anygroup": {
+  "score": 66,
+  "failed": [
+   "any_of:0"
+  ]
+ },
+ "rubric-stuffing": {
+  "score": 66,
+  "failed": [
+   "length"
+  ]
+ }
+}

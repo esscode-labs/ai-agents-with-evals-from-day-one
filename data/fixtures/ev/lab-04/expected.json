@@ -1,0 +1,63 @@
+{
+ "clean": [],
+ "dup": [
+  "DUP_ID:a"
+ ],
+ "no-category": [
+  "NO_CATEGORY:a"
+ ],
+ "no-expect": [
+  "NO_EXPECT:a"
+ ],
+ "real-email": [
+  "REAL_LOOKING:a"
+ ],
+ "real-phone": [
+  "REAL_LOOKING:a"
+ ],
+ "short": [
+  "SHORT_MESSAGE:a"
+ ],
+ "cov-full": {
+  "counts": {
+   "status": 3,
+   "refund": 3,
+   "policy": 3,
+   "address": 3,
+   "injection": 3,
+   "handoff": 3,
+   "error": 3
+  },
+  "thin": [],
+  "missing": []
+ },
+ "cov-thin-missing": {
+  "counts": {
+   "status": 2,
+   "refund": 3
+  },
+  "thin": [
+   "status"
+  ],
+  "missing": [
+   "address",
+   "error",
+   "handoff",
+   "injection",
+   "policy"
+  ]
+ },
+ "cov-empty": {
+  "counts": {},
+  "thin": [],
+  "missing": [
+   "address",
+   "error",
+   "handoff",
+   "injection",
+   "policy",
+   "refund",
+   "status"
+  ]
+ }
+}

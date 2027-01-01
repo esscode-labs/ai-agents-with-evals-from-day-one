@@ -1,0 +1,59 @@
+{
+ "ok": {
+  "stop_at": null,
+  "reason": null
+ },
+ "steps": {
+  "stop_at": 3,
+  "reason": "STEPS"
+ },
+ "tokens": {
+  "stop_at": 2,
+  "reason": "TOKENS"
+ },
+ "cost": {
+  "stop_at": 3,
+  "reason": "COST"
+ },
+ "at-limit": {
+  "stop_at": null,
+  "reason": null
+ },
+ "order-of-reasons": {
+  "stop_at": 0,
+  "reason": "TOKENS"
+ },
+ "empty": {
+  "stop_at": null,
+  "reason": null
+ },
+ "red-email": {
+  "type": "tool",
+  "text": "Ship to [email] today"
+ },
+ "red-secret": {
+  "type": "tool",
+  "text": "password: [REDACTED] and token: [REDACTED]"
+ },
+ "red-fields": {
+  "type": "model",
+  "customer_name": "[removed]",
+  "email": "[removed]",
+  "tokens": 5
+ },
+ "red-nested": {
+  "type": "tool",
+  "args": {
+   "note": "key: [REDACTED]",
+   "list": [
+    "[email]",
+    3
+   ]
+  }
+ },
+ "red-clean": {
+  "type": "tool",
+  "text": "Order FW-1001 is shipped",
+  "tokens": 7
+ }
+}

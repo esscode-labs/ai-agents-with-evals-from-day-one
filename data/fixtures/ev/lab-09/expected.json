@@ -1,0 +1,75 @@
+{
+ "redact-email": "Write to [email] today",
+ "redact-phone": "Call [phone] or [phone] now",
+ "redact-none": "Nothing secret here FW-1001",
+ "ctx-all": {
+  "kept": [
+   "sys",
+   "rule",
+   "t1",
+   "t2",
+   "t3",
+   "t4"
+  ],
+  "dropped": [],
+  "forgotten": [],
+  "tokens": 33
+ },
+ "ctx-tight": {
+  "kept": [
+   "sys",
+   "rule",
+   "t3",
+   "t4"
+  ],
+  "dropped": [
+   "t1",
+   "t2"
+  ],
+  "forgotten": [],
+  "tokens": 18
+ },
+ "ctx-tighter": {
+  "kept": [
+   "sys",
+   "rule",
+   "t3",
+   "t4"
+  ],
+  "dropped": [
+   "t1",
+   "t2"
+  ],
+  "forgotten": [],
+  "tokens": 18
+ },
+ "ctx-too-small": {
+  "error": "BUDGET_TOO_SMALL"
+ },
+ "ctx-forget": {
+  "kept": [
+   "sys",
+   "rule",
+   "t1",
+   "t3",
+   "t4"
+  ],
+  "dropped": [],
+  "forgotten": [
+   "t2"
+  ],
+  "tokens": 24
+ },
+ "ctx-stop-first-misfit": {
+  "kept": [
+   "s",
+   "t3"
+  ],
+  "dropped": [
+   "t1",
+   "t2"
+  ],
+  "forgotten": [],
+  "tokens": 4
+ }
+}

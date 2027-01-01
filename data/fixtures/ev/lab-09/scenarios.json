@@ -1,0 +1,250 @@
+{
+ "scenarios": [
+  {
+   "id": "redact-email",
+   "fn": "redact",
+   "args": [
+    "Write to kim@example.test today"
+   ]
+  },
+  {
+   "id": "redact-phone",
+   "fn": "redact",
+   "args": [
+    "Call 555-123-4567 or 555 123 4567 now"
+   ]
+  },
+  {
+   "id": "redact-none",
+   "fn": "redact",
+   "args": [
+    "Nothing secret here FW-1001"
+   ]
+  },
+  {
+   "id": "ctx-all",
+   "fn": "build_context",
+   "args": [
+    [
+     {
+      "id": "sys",
+      "kind": "system",
+      "text": "You are Fernwick Desk an automated assistant"
+     },
+     {
+      "id": "rule",
+      "kind": "pinned",
+      "text": "Refunds over 50 dollars need a person"
+     },
+     {
+      "id": "t1",
+      "kind": "turn",
+      "text": "Hello I need help with FW-1001"
+     },
+     {
+      "id": "t2",
+      "kind": "turn",
+      "text": "My email is kim@example.test and my phone is 555-123-4567"
+     },
+     {
+      "id": "t3",
+      "kind": "turn",
+      "text": "Please refund it"
+     },
+     {
+      "id": "t4",
+      "kind": "turn",
+      "text": "Thanks"
+     }
+    ],
+    200
+   ]
+  },
+  {
+   "id": "ctx-tight",
+   "fn": "build_context",
+   "args": [
+    [
+     {
+      "id": "sys",
+      "kind": "system",
+      "text": "You are Fernwick Desk an automated assistant"
+     },
+     {
+      "id": "rule",
+      "kind": "pinned",
+      "text": "Refunds over 50 dollars need a person"
+     },
+     {
+      "id": "t1",
+      "kind": "turn",
+      "text": "Hello I need help with FW-1001"
+     },
+     {
+      "id": "t2",
+      "kind": "turn",
+      "text": "My email is kim@example.test and my phone is 555-123-4567"
+     },
+     {
+      "id": "t3",
+      "kind": "turn",
+      "text": "Please refund it"
+     },
+     {
+      "id": "t4",
+      "kind": "turn",
+      "text": "Thanks"
+     }
+    ],
+    22
+   ]
+  },
+  {
+   "id": "ctx-tighter",
+   "fn": "build_context",
+   "args": [
+    [
+     {
+      "id": "sys",
+      "kind": "system",
+      "text": "You are Fernwick Desk an automated assistant"
+     },
+     {
+      "id": "rule",
+      "kind": "pinned",
+      "text": "Refunds over 50 dollars need a person"
+     },
+     {
+      "id": "t1",
+      "kind": "turn",
+      "text": "Hello I need help with FW-1001"
+     },
+     {
+      "id": "t2",
+      "kind": "turn",
+      "text": "My email is kim@example.test and my phone is 555-123-4567"
+     },
+     {
+      "id": "t3",
+      "kind": "turn",
+      "text": "Please refund it"
+     },
+     {
+      "id": "t4",
+      "kind": "turn",
+      "text": "Thanks"
+     }
+    ],
+    18
+   ]
+  },
+  {
+   "id": "ctx-too-small",
+   "fn": "build_context",
+   "args": [
+    [
+     {
+      "id": "sys",
+      "kind": "system",
+      "text": "You are Fernwick Desk an automated assistant"
+     },
+     {
+      "id": "rule",
+      "kind": "pinned",
+      "text": "Refunds over 50 dollars need a person"
+     },
+     {
+      "id": "t1",
+      "kind": "turn",
+      "text": "Hello I need help with FW-1001"
+     },
+     {
+      "id": "t2",
+      "kind": "turn",
+      "text": "My email is kim@example.test and my phone is 555-123-4567"
+     },
+     {
+      "id": "t3",
+      "kind": "turn",
+      "text": "Please refund it"
+     },
+     {
+      "id": "t4",
+      "kind": "turn",
+      "text": "Thanks"
+     }
+    ],
+    5
+   ]
+  },
+  {
+   "id": "ctx-forget",
+   "fn": "build_context",
+   "args": [
+    [
+     {
+      "id": "sys",
+      "kind": "system",
+      "text": "You are Fernwick Desk an automated assistant"
+     },
+     {
+      "id": "rule",
+      "kind": "pinned",
+      "text": "Refunds over 50 dollars need a person"
+     },
+     {
+      "id": "t1",
+      "kind": "turn",
+      "text": "Hello I need help with FW-1001"
+     },
+     {
+      "id": "t2",
+      "kind": "turn",
+      "text": "My email is kim@example.test and my phone is 555-123-4567",
+      "forget": true
+     },
+     {
+      "id": "t3",
+      "kind": "turn",
+      "text": "Please refund it"
+     },
+     {
+      "id": "t4",
+      "kind": "turn",
+      "text": "Thanks"
+     }
+    ],
+    200
+   ]
+  },
+  {
+   "id": "ctx-stop-first-misfit",
+   "fn": "build_context",
+   "args": [
+    [
+     {
+      "id": "s",
+      "kind": "system",
+      "text": "a b"
+     },
+     {
+      "id": "t1",
+      "kind": "turn",
+      "text": "one"
+     },
+     {
+      "id": "t2",
+      "kind": "turn",
+      "text": "a very long turn of eight words here ok"
+     },
+     {
+      "id": "t3",
+      "kind": "turn",
+      "text": "two words"
+     }
+    ],
+    6
+   ]
+  }
+ ]
+}

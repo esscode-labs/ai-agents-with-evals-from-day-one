@@ -1,0 +1,129 @@
+{
+ "scenarios": [
+  {
+   "id": "shape-script",
+   "fn": "choose_shape",
+   "args": [
+    {
+     "id": "nightly-export",
+     "title": "nightly-export",
+     "steps_known": true,
+     "inputs_vary": false,
+     "has_check": true,
+     "reversible": true,
+     "harm": "low"
+    }
+   ]
+  },
+  {
+   "id": "shape-workflow",
+   "fn": "choose_shape",
+   "args": [
+    {
+     "id": "weekly-digest",
+     "title": "weekly-digest",
+     "steps_known": true,
+     "inputs_vary": true,
+     "has_check": true,
+     "reversible": true,
+     "harm": "low"
+    }
+   ]
+  },
+  {
+   "id": "shape-agent",
+   "fn": "choose_shape",
+   "args": [
+    {
+     "id": "order-question",
+     "title": "order-question",
+     "steps_known": false,
+     "inputs_vary": true,
+     "has_check": true,
+     "reversible": true,
+     "harm": "low"
+    }
+   ]
+  },
+  {
+   "id": "shape-no-check",
+   "fn": "choose_shape",
+   "args": [
+    {
+     "id": "vibes",
+     "title": "vibes",
+     "steps_known": false,
+     "inputs_vary": false,
+     "has_check": false,
+     "reversible": true,
+     "harm": "low"
+    }
+   ]
+  },
+  {
+   "id": "shape-high-harm",
+   "fn": "choose_shape",
+   "args": [
+    {
+     "id": "delete-accounts",
+     "title": "delete-accounts",
+     "steps_known": false,
+     "inputs_vary": false,
+     "has_check": true,
+     "reversible": false,
+     "harm": "high"
+    }
+   ]
+  },
+  {
+   "id": "shape-high-but-reversible",
+   "fn": "choose_shape",
+   "args": [
+    {
+     "id": "draft-refund",
+     "title": "draft-refund",
+     "steps_known": false,
+     "inputs_vary": false,
+     "has_check": true,
+     "reversible": true,
+     "harm": "high"
+    }
+   ]
+  },
+  {
+   "id": "done-good",
+   "fn": "done_codes",
+   "args": [
+    "Done means the order status field is refunded and the reply contains the refund amount within at most 6 steps"
+   ]
+  },
+  {
+   "id": "done-vague",
+   "fn": "done_codes",
+   "args": [
+    "The customer is happy and the answer is good"
+   ]
+  },
+  {
+   "id": "done-no-limit",
+   "fn": "done_codes",
+   "args": [
+    "A handoff record is stored for the person"
+   ]
+  },
+  {
+   "id": "done-vague-but-checked",
+   "fn": "done_codes",
+   "args": [
+    "The reply contains the order status and reads well in 2 sentences"
+   ]
+  },
+  {
+   "id": "done-empty",
+   "fn": "done_codes",
+   "args": [
+    ""
+   ]
+  }
+ ]
+}

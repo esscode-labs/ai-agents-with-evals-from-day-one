@@ -1,0 +1,30 @@
+{
+ "q-return": [
+  "returns-window",
+  "shipping-times"
+ ],
+ "q-gift": [
+  "gift-cards"
+ ],
+ "q-none": [],
+ "q-k1": [
+  "address-change"
+ ],
+ "q-tie": [
+  "address-change",
+  "returns-window"
+ ],
+ "ans-ok": [],
+ "ans-none": [
+  "NO_CITATION"
+ ],
+ "ans-unknown": [
+  "UNKNOWN_DOC:made-up"
+ ],
+ "ans-retired": [
+  "RETIRED_DOC:returns-window-old"
+ ],
+ "ans-not-retrieved": [
+  "NOT_RETRIEVED:gift-cards"
+ ]
+}

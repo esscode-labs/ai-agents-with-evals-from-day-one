@@ -1,0 +1,253 @@
+{
+ "scenarios": [
+  {
+   "id": "ok",
+   "fn": "enforce",
+   "args": [
+    [
+     {
+      "type": "model",
+      "tokens": 100,
+      "cost": 2
+     },
+     {
+      "type": "model",
+      "tokens": 100,
+      "cost": 2
+     },
+     {
+      "type": "model",
+      "tokens": 100,
+      "cost": 2
+     }
+    ],
+    {
+     "max_steps": 5,
+     "max_tokens": 1000,
+     "max_cost": 20
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "fn": "enforce",
+   "args": [
+    [
+     {
+      "type": "model",
+      "tokens": 1,
+      "cost": 1
+     },
+     {
+      "type": "model",
+      "tokens": 1,
+      "cost": 1
+     },
+     {
+      "type": "model",
+      "tokens": 1,
+      "cost": 1
+     },
+     {
+      "type": "model",
+      "tokens": 1,
+      "cost": 1
+     }
+    ],
+    {
+     "max_steps": 3,
+     "max_tokens": 1000,
+     "max_cost": 20
+    }
+   ]
+  },
+  {
+   "id": "tokens",
+   "fn": "enforce",
+   "args": [
+    [
+     {
+      "type": "model",
+      "tokens": 400,
+      "cost": 1
+     },
+     {
+      "type": "model",
+      "tokens": 400,
+      "cost": 1
+     },
+     {
+      "type": "model",
+      "tokens": 400,
+      "cost": 1
+     },
+     {
+      "type": "model",
+      "tokens": 400,
+      "cost": 1
+     }
+    ],
+    {
+     "max_steps": 9,
+     "max_tokens": 1000,
+     "max_cost": 20
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "fn": "enforce",
+   "args": [
+    [
+     {
+      "type": "tool",
+      "tokens": 1,
+      "cost": 6
+     },
+     {
+      "type": "tool",
+      "tokens": 1,
+      "cost": 6
+     },
+     {
+      "type": "tool",
+      "tokens": 1,
+      "cost": 6
+     },
+     {
+      "type": "tool",
+      "tokens": 1,
+      "cost": 6
+     }
+    ],
+    {
+     "max_steps": 9,
+     "max_tokens": 1000,
+     "max_cost": 20
+    }
+   ]
+  },
+  {
+   "id": "at-limit",
+   "fn": "enforce",
+   "args": [
+    [
+     {
+      "type": "model",
+      "tokens": 500,
+      "cost": 10
+     },
+     {
+      "type": "model",
+      "tokens": 500,
+      "cost": 10
+     }
+    ],
+    {
+     "max_steps": 2,
+     "max_tokens": 1000,
+     "max_cost": 20
+    }
+   ]
+  },
+  {
+   "id": "order-of-reasons",
+   "fn": "enforce",
+   "args": [
+    [
+     {
+      "type": "model",
+      "tokens": 9999,
+      "cost": 99
+     },
+     {
+      "type": "model",
+      "tokens": 9999,
+      "cost": 99
+     },
+     {
+      "type": "model",
+      "tokens": 9999,
+      "cost": 99
+     }
+    ],
+    {
+     "max_steps": 2,
+     "max_tokens": 10,
+     "max_cost": 1
+    }
+   ]
+  },
+  {
+   "id": "empty",
+   "fn": "enforce",
+   "args": [
+    [],
+    {
+     "max_steps": 1,
+     "max_tokens": 1,
+     "max_cost": 1
+    }
+   ]
+  },
+  {
+   "id": "red-email",
+   "fn": "redact_event",
+   "args": [
+    {
+     "type": "tool",
+     "text": "Ship to kim@example.test today"
+    }
+   ]
+  },
+  {
+   "id": "red-secret",
+   "fn": "redact_event",
+   "args": [
+    {
+     "type": "tool",
+     "text": "password=hunter22 and token: abc12345xyz"
+    }
+   ]
+  },
+  {
+   "id": "red-fields",
+   "fn": "redact_event",
+   "args": [
+    {
+     "type": "model",
+     "customer_name": "Kim Sample",
+     "email": "kim@example.test",
+     "tokens": 5
+    }
+   ]
+  },
+  {
+   "id": "red-nested",
+   "fn": "redact_event",
+   "args": [
+    {
+     "type": "tool",
+     "args": {
+      "note": "key=abcdef123",
+      "list": [
+       "a@example.test",
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "red-clean",
+   "fn": "redact_event",
+   "args": [
+    {
+     "type": "tool",
+     "text": "Order FW-1001 is shipped",
+     "tokens": 7
+    }
+   ]
+  }
+ ]
+}

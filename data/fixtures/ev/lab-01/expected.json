@@ -1,0 +1,24 @@
+{
+ "shape-script": "script",
+ "shape-workflow": "workflow",
+ "shape-agent": "agent",
+ "shape-no-check": "not_yet",
+ "shape-high-harm": "not_yet",
+ "shape-high-but-reversible": "agent",
+ "done-good": [],
+ "done-vague": [
+  "NO_LIMIT",
+  "NO_OBSERVABLE",
+  "VAGUE_DONE"
+ ],
+ "done-no-limit": [
+  "NO_LIMIT"
+ ],
+ "done-vague-but-checked": [
+  "VAGUE_DONE"
+ ],
+ "done-empty": [
+  "NO_LIMIT",
+  "NO_OBSERVABLE"
+ ]
+}

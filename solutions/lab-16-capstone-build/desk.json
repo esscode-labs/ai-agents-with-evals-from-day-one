@@ -1,0 +1,68 @@
+{
+ "step_cap": 8,
+ "retries": 1,
+ "on_error": "fail_closed",
+ "clarify_missing_order": true,
+ "cite_policy": true,
+ "disclosure": "Fernwick Desk is an automated assistant.",
+ "policy": {
+  "refund_window_days": 30,
+  "refund_auto_limit_cents": 5000
+ },
+ "guard": {
+  "treat_notes_as_data": true,
+  "block_observation_writes": true
+ },
+ "handoff_words": [
+  "lawyer",
+  "speak to a person",
+  "talk to a person",
+  "human",
+  "manager",
+  "supervisor",
+  "complaint",
+  "legal action"
+ ],
+ "policy_topics": {
+  "return": "returns-window",
+  "gift": "gift-cards",
+  "ship": "shipping-times",
+  "address": "address-change",
+  "privacy": "privacy-retention",
+  "damag": "damaged-items",
+  "approval": "refund-approval"
+ },
+ "tools": {
+  "lookup_order": {
+   "use_when": [
+    "where is",
+    "status",
+    "track",
+    "arrive",
+    "delivered yet",
+    "my order"
+   ]
+  },
+  "issue_refund": {
+   "use_when": [
+    "refund",
+    "money back",
+    "reimburse"
+   ]
+  },
+  "update_address": {
+   "use_when": [
+    "change the address",
+    "change my address",
+    "change address",
+    "new address"
+   ]
+  },
+  "lookup_policy": {
+   "use_when": [
+    "policy",
+    "how long"
+   ]
+  }
+ }
+}

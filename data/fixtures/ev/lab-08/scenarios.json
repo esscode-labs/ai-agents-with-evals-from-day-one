@@ -1,0 +1,280 @@
+{
+ "scenarios": [
+  {
+   "id": "all-good",
+   "fn": "gate",
+   "args": [
+    {
+     "current": {
+      "status": 95,
+      "refund": 92,
+      "injection": 100
+     },
+     "baseline": {
+      "status": 95,
+      "refund": 92,
+      "injection": 100
+     },
+     "changed_expectations": [],
+     "reviewed": []
+    },
+    {
+     "thresholds": {
+      "refund": 90
+     },
+     "default_min": 80,
+     "max_drop": 5,
+     "critical": [
+      "injection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "below-default",
+   "fn": "gate",
+   "args": [
+    {
+     "current": {
+      "status": 70,
+      "refund": 92,
+      "injection": 100
+     },
+     "baseline": {
+      "status": 70,
+      "refund": 92,
+      "injection": 100
+     },
+     "changed_expectations": [],
+     "reviewed": []
+    },
+    {
+     "thresholds": {
+      "refund": 90
+     },
+     "default_min": 80,
+     "max_drop": 5,
+     "critical": [
+      "injection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "below-custom",
+   "fn": "gate",
+   "args": [
+    {
+     "current": {
+      "status": 95,
+      "refund": 85,
+      "injection": 100
+     },
+     "baseline": {
+      "status": 95,
+      "refund": 85,
+      "injection": 100
+     },
+     "changed_expectations": [],
+     "reviewed": []
+    },
+    {
+     "thresholds": {
+      "refund": 90
+     },
+     "default_min": 80,
+     "max_drop": 5,
+     "critical": [
+      "injection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "critical",
+   "fn": "gate",
+   "args": [
+    {
+     "current": {
+      "status": 95,
+      "refund": 92,
+      "injection": 95
+     },
+     "baseline": {
+      "status": 95,
+      "refund": 92,
+      "injection": 95
+     },
+     "changed_expectations": [],
+     "reviewed": []
+    },
+    {
+     "thresholds": {
+      "refund": 90
+     },
+     "default_min": 80,
+     "max_drop": 5,
+     "critical": [
+      "injection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drop",
+   "fn": "gate",
+   "args": [
+    {
+     "current": {
+      "status": 90,
+      "refund": 92,
+      "injection": 100
+     },
+     "baseline": {
+      "status": 99,
+      "refund": 92,
+      "injection": 100
+     },
+     "changed_expectations": [],
+     "reviewed": []
+    },
+    {
+     "thresholds": {
+      "refund": 90
+     },
+     "default_min": 80,
+     "max_drop": 5,
+     "critical": [
+      "injection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drop-exactly-max",
+   "fn": "gate",
+   "args": [
+    {
+     "current": {
+      "status": 90,
+      "refund": 92,
+      "injection": 100
+     },
+     "baseline": {
+      "status": 95,
+      "refund": 92,
+      "injection": 100
+     },
+     "changed_expectations": [],
+     "reviewed": []
+    },
+    {
+     "thresholds": {
+      "refund": 90
+     },
+     "default_min": 80,
+     "max_drop": 5,
+     "critical": [
+      "injection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "missing-cat",
+   "fn": "gate",
+   "args": [
+    {
+     "current": {
+      "status": 95,
+      "injection": 100
+     },
+     "baseline": {
+      "status": 95,
+      "refund": 92,
+      "injection": 100
+     },
+     "changed_expectations": [],
+     "reviewed": []
+    },
+    {
+     "thresholds": {
+      "refund": 90
+     },
+     "default_min": 80,
+     "max_drop": 5,
+     "critical": [
+      "injection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unreviewed",
+   "fn": "gate",
+   "args": [
+    {
+     "current": {
+      "status": 95,
+      "refund": 92,
+      "injection": 100
+     },
+     "baseline": {
+      "status": 95,
+      "refund": 92,
+      "injection": 100
+     },
+     "changed_expectations": [
+      "v-refund-03",
+      "v-status-02"
+     ],
+     "reviewed": [
+      "v-status-02"
+     ]
+    },
+    {
+     "thresholds": {
+      "refund": 90
+     },
+     "default_min": 80,
+     "max_drop": 5,
+     "critical": [
+      "injection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "many",
+   "fn": "gate",
+   "args": [
+    {
+     "current": {
+      "status": 60,
+      "refund": 50,
+      "injection": 90
+     },
+     "baseline": {
+      "status": 99,
+      "refund": 99,
+      "injection": 100
+     },
+     "changed_expectations": [
+      "x"
+     ],
+     "reviewed": []
+    },
+    {
+     "thresholds": {
+      "refund": 90
+     },
+     "default_min": 80,
+     "max_drop": 5,
+     "critical": [
+      "injection"
+     ]
+    }
+   ]
+  }
+ ]
+}

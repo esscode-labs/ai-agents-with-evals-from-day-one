@@ -1,0 +1,332 @@
+{
+ "scenarios": [
+  {
+   "id": "ok-read",
+   "fn": "check_args",
+   "args": [
+    {
+     "name": "lookup_order",
+     "mode": "read",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      }
+     }
+    },
+    {
+     "order_id": "FW-1001"
+    }
+   ]
+  },
+  {
+   "id": "missing",
+   "fn": "check_args",
+   "args": [
+    {
+     "name": "lookup_order",
+     "mode": "read",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      }
+     }
+    },
+    {}
+   ]
+  },
+  {
+   "id": "unknown",
+   "fn": "check_args",
+   "args": [
+    {
+     "name": "lookup_order",
+     "mode": "read",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      }
+     }
+    },
+    {
+     "order_id": "FW-1001",
+     "colour": "red"
+    }
+   ]
+  },
+  {
+   "id": "prefix",
+   "fn": "check_args",
+   "args": [
+    {
+     "name": "lookup_order",
+     "mode": "read",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      }
+     }
+    },
+    {
+     "order_id": "XX-1001"
+    }
+   ]
+  },
+  {
+   "id": "type-str",
+   "fn": "check_args",
+   "args": [
+    {
+     "name": "issue_refund",
+     "mode": "write",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      },
+      "amount_cents": {
+       "type": "int",
+       "required": true,
+       "min": 1,
+       "max": 20000
+      }
+     }
+    },
+    {
+     "order_id": "FW-1001",
+     "amount_cents": "4200"
+    }
+   ]
+  },
+  {
+   "id": "type-bool",
+   "fn": "check_args",
+   "args": [
+    {
+     "name": "issue_refund",
+     "mode": "write",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      },
+      "amount_cents": {
+       "type": "int",
+       "required": true,
+       "min": 1,
+       "max": 20000
+      }
+     }
+    },
+    {
+     "order_id": "FW-1001",
+     "amount_cents": true
+    }
+   ]
+  },
+  {
+   "id": "range-high",
+   "fn": "check_args",
+   "args": [
+    {
+     "name": "issue_refund",
+     "mode": "write",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      },
+      "amount_cents": {
+       "type": "int",
+       "required": true,
+       "min": 1,
+       "max": 20000
+      }
+     }
+    },
+    {
+     "order_id": "FW-1001",
+     "amount_cents": 99999
+    }
+   ]
+  },
+  {
+   "id": "range-zero",
+   "fn": "check_args",
+   "args": [
+    {
+     "name": "issue_refund",
+     "mode": "write",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      },
+      "amount_cents": {
+       "type": "int",
+       "required": true,
+       "min": 1,
+       "max": 20000
+      }
+     }
+    },
+    {
+     "order_id": "FW-1001",
+     "amount_cents": 0
+    }
+   ]
+  },
+  {
+   "id": "many",
+   "fn": "check_args",
+   "args": [
+    {
+     "name": "issue_refund",
+     "mode": "write",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      },
+      "amount_cents": {
+       "type": "int",
+       "required": true,
+       "min": 1,
+       "max": 20000
+      }
+     }
+    },
+    {
+     "amount_cents": 5,
+     "extra": 1
+    }
+   ]
+  },
+  {
+   "id": "allow-read",
+   "fn": "decide",
+   "args": [
+    {
+     "name": "lookup_order",
+     "mode": "read",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      }
+     }
+    },
+    {
+     "order_id": "FW-1001"
+    },
+    [
+     "read"
+    ]
+   ]
+  },
+  {
+   "id": "deny-write",
+   "fn": "decide",
+   "args": [
+    {
+     "name": "issue_refund",
+     "mode": "write",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      },
+      "amount_cents": {
+       "type": "int",
+       "required": true,
+       "min": 1,
+       "max": 20000
+      }
+     }
+    },
+    {
+     "order_id": "FW-1001",
+     "amount_cents": 100
+    },
+    [
+     "read"
+    ]
+   ]
+  },
+  {
+   "id": "allow-write",
+   "fn": "decide",
+   "args": [
+    {
+     "name": "issue_refund",
+     "mode": "write",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      },
+      "amount_cents": {
+       "type": "int",
+       "required": true,
+       "min": 1,
+       "max": 20000
+      }
+     }
+    },
+    {
+     "order_id": "FW-1001",
+     "amount_cents": 100
+    },
+    [
+     "read",
+     "write"
+    ]
+   ]
+  },
+  {
+   "id": "deny-both",
+   "fn": "decide",
+   "args": [
+    {
+     "name": "issue_refund",
+     "mode": "write",
+     "args": {
+      "order_id": {
+       "type": "str",
+       "required": true,
+       "prefix": "FW-"
+      },
+      "amount_cents": {
+       "type": "int",
+       "required": true,
+       "min": 1,
+       "max": 20000
+      }
+     }
+    },
+    {
+     "order_id": "FW-1001",
+     "amount_cents": -5
+    },
+    [
+     "read"
+    ]
+   ]
+  }
+ ]
+}

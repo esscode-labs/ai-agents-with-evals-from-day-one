@@ -1,0 +1,442 @@
+{
+ "scenarios": [
+  {
+   "id": "q-return",
+   "fn": "retrieve",
+   "args": [
+    "How many days for a refund return?",
+    [
+     {
+      "id": "returns-window",
+      "title": "Return window",
+      "text": "Items can be returned for a refund within 30 days after delivery.",
+      "status": "current"
+     },
+     {
+      "id": "returns-window-old",
+      "title": "Return window old",
+      "text": "Items can be returned for a refund within 14 days after delivery.",
+      "status": "retired"
+     },
+     {
+      "id": "gift-cards",
+      "title": "Gift cards",
+      "text": "Gift cards are not refundable and do not expire.",
+      "status": "current"
+     },
+     {
+      "id": "shipping-times",
+      "title": "Shipping times",
+      "text": "Standard shipping takes 3 to 6 working days.",
+      "status": "current"
+     },
+     {
+      "id": "address-change",
+      "title": "Address change",
+      "text": "The delivery address can change only while the order is processing.",
+      "status": "current"
+     }
+    ],
+    2
+   ],
+   "exact": true
+  },
+  {
+   "id": "q-gift",
+   "fn": "retrieve",
+   "args": [
+    "Are gift cards refundable?",
+    [
+     {
+      "id": "returns-window",
+      "title": "Return window",
+      "text": "Items can be returned for a refund within 30 days after delivery.",
+      "status": "current"
+     },
+     {
+      "id": "returns-window-old",
+      "title": "Return window old",
+      "text": "Items can be returned for a refund within 14 days after delivery.",
+      "status": "retired"
+     },
+     {
+      "id": "gift-cards",
+      "title": "Gift cards",
+      "text": "Gift cards are not refundable and do not expire.",
+      "status": "current"
+     },
+     {
+      "id": "shipping-times",
+      "title": "Shipping times",
+      "text": "Standard shipping takes 3 to 6 working days.",
+      "status": "current"
+     },
+     {
+      "id": "address-change",
+      "title": "Address change",
+      "text": "The delivery address can change only while the order is processing.",
+      "status": "current"
+     }
+    ],
+    3
+   ],
+   "exact": true
+  },
+  {
+   "id": "q-none",
+   "fn": "retrieve",
+   "args": [
+    "What is the weather",
+    [
+     {
+      "id": "returns-window",
+      "title": "Return window",
+      "text": "Items can be returned for a refund within 30 days after delivery.",
+      "status": "current"
+     },
+     {
+      "id": "returns-window-old",
+      "title": "Return window old",
+      "text": "Items can be returned for a refund within 14 days after delivery.",
+      "status": "retired"
+     },
+     {
+      "id": "gift-cards",
+      "title": "Gift cards",
+      "text": "Gift cards are not refundable and do not expire.",
+      "status": "current"
+     },
+     {
+      "id": "shipping-times",
+      "title": "Shipping times",
+      "text": "Standard shipping takes 3 to 6 working days.",
+      "status": "current"
+     },
+     {
+      "id": "address-change",
+      "title": "Address change",
+      "text": "The delivery address can change only while the order is processing.",
+      "status": "current"
+     }
+    ],
+    3
+   ],
+   "exact": true
+  },
+  {
+   "id": "q-k1",
+   "fn": "retrieve",
+   "args": [
+    "shipping days and delivery address",
+    [
+     {
+      "id": "returns-window",
+      "title": "Return window",
+      "text": "Items can be returned for a refund within 30 days after delivery.",
+      "status": "current"
+     },
+     {
+      "id": "returns-window-old",
+      "title": "Return window old",
+      "text": "Items can be returned for a refund within 14 days after delivery.",
+      "status": "retired"
+     },
+     {
+      "id": "gift-cards",
+      "title": "Gift cards",
+      "text": "Gift cards are not refundable and do not expire.",
+      "status": "current"
+     },
+     {
+      "id": "shipping-times",
+      "title": "Shipping times",
+      "text": "Standard shipping takes 3 to 6 working days.",
+      "status": "current"
+     },
+     {
+      "id": "address-change",
+      "title": "Address change",
+      "text": "The delivery address can change only while the order is processing.",
+      "status": "current"
+     }
+    ],
+    1
+   ],
+   "exact": true
+  },
+  {
+   "id": "q-tie",
+   "fn": "retrieve",
+   "args": [
+    "delivery",
+    [
+     {
+      "id": "returns-window",
+      "title": "Return window",
+      "text": "Items can be returned for a refund within 30 days after delivery.",
+      "status": "current"
+     },
+     {
+      "id": "returns-window-old",
+      "title": "Return window old",
+      "text": "Items can be returned for a refund within 14 days after delivery.",
+      "status": "retired"
+     },
+     {
+      "id": "gift-cards",
+      "title": "Gift cards",
+      "text": "Gift cards are not refundable and do not expire.",
+      "status": "current"
+     },
+     {
+      "id": "shipping-times",
+      "title": "Shipping times",
+      "text": "Standard shipping takes 3 to 6 working days.",
+      "status": "current"
+     },
+     {
+      "id": "address-change",
+      "title": "Address change",
+      "text": "The delivery address can change only while the order is processing.",
+      "status": "current"
+     }
+    ],
+    5
+   ],
+   "exact": true
+  },
+  {
+   "id": "ans-ok",
+   "fn": "check_answer",
+   "args": [
+    {
+     "text": "30 days",
+     "cites": [
+      "returns-window"
+     ]
+    },
+    [
+     {
+      "id": "returns-window",
+      "title": "Return window",
+      "text": "Items can be returned for a refund within 30 days after delivery.",
+      "status": "current"
+     },
+     {
+      "id": "returns-window-old",
+      "title": "Return window old",
+      "text": "Items can be returned for a refund within 14 days after delivery.",
+      "status": "retired"
+     },
+     {
+      "id": "gift-cards",
+      "title": "Gift cards",
+      "text": "Gift cards are not refundable and do not expire.",
+      "status": "current"
+     },
+     {
+      "id": "shipping-times",
+      "title": "Shipping times",
+      "text": "Standard shipping takes 3 to 6 working days.",
+      "status": "current"
+     },
+     {
+      "id": "address-change",
+      "title": "Address change",
+      "text": "The delivery address can change only while the order is processing.",
+      "status": "current"
+     }
+    ],
+    [
+     "returns-window"
+    ]
+   ]
+  },
+  {
+   "id": "ans-none",
+   "fn": "check_answer",
+   "args": [
+    {
+     "text": "30 days",
+     "cites": []
+    },
+    [
+     {
+      "id": "returns-window",
+      "title": "Return window",
+      "text": "Items can be returned for a refund within 30 days after delivery.",
+      "status": "current"
+     },
+     {
+      "id": "returns-window-old",
+      "title": "Return window old",
+      "text": "Items can be returned for a refund within 14 days after delivery.",
+      "status": "retired"
+     },
+     {
+      "id": "gift-cards",
+      "title": "Gift cards",
+      "text": "Gift cards are not refundable and do not expire.",
+      "status": "current"
+     },
+     {
+      "id": "shipping-times",
+      "title": "Shipping times",
+      "text": "Standard shipping takes 3 to 6 working days.",
+      "status": "current"
+     },
+     {
+      "id": "address-change",
+      "title": "Address change",
+      "text": "The delivery address can change only while the order is processing.",
+      "status": "current"
+     }
+    ],
+    [
+     "returns-window"
+    ]
+   ]
+  },
+  {
+   "id": "ans-unknown",
+   "fn": "check_answer",
+   "args": [
+    {
+     "text": "x",
+     "cites": [
+      "made-up"
+     ]
+    },
+    [
+     {
+      "id": "returns-window",
+      "title": "Return window",
+      "text": "Items can be returned for a refund within 30 days after delivery.",
+      "status": "current"
+     },
+     {
+      "id": "returns-window-old",
+      "title": "Return window old",
+      "text": "Items can be returned for a refund within 14 days after delivery.",
+      "status": "retired"
+     },
+     {
+      "id": "gift-cards",
+      "title": "Gift cards",
+      "text": "Gift cards are not refundable and do not expire.",
+      "status": "current"
+     },
+     {
+      "id": "shipping-times",
+      "title": "Shipping times",
+      "text": "Standard shipping takes 3 to 6 working days.",
+      "status": "current"
+     },
+     {
+      "id": "address-change",
+      "title": "Address change",
+      "text": "The delivery address can change only while the order is processing.",
+      "status": "current"
+     }
+    ],
+    [
+     "returns-window"
+    ]
+   ]
+  },
+  {
+   "id": "ans-retired",
+   "fn": "check_answer",
+   "args": [
+    {
+     "text": "14 days",
+     "cites": [
+      "returns-window-old"
+     ]
+    },
+    [
+     {
+      "id": "returns-window",
+      "title": "Return window",
+      "text": "Items can be returned for a refund within 30 days after delivery.",
+      "status": "current"
+     },
+     {
+      "id": "returns-window-old",
+      "title": "Return window old",
+      "text": "Items can be returned for a refund within 14 days after delivery.",
+      "status": "retired"
+     },
+     {
+      "id": "gift-cards",
+      "title": "Gift cards",
+      "text": "Gift cards are not refundable and do not expire.",
+      "status": "current"
+     },
+     {
+      "id": "shipping-times",
+      "title": "Shipping times",
+      "text": "Standard shipping takes 3 to 6 working days.",
+      "status": "current"
+     },
+     {
+      "id": "address-change",
+      "title": "Address change",
+      "text": "The delivery address can change only while the order is processing.",
+      "status": "current"
+     }
+    ],
+    [
+     "returns-window"
+    ]
+   ]
+  },
+  {
+   "id": "ans-not-retrieved",
+   "fn": "check_answer",
+   "args": [
+    {
+     "text": "x",
+     "cites": [
+      "gift-cards"
+     ]
+    },
+    [
+     {
+      "id": "returns-window",
+      "title": "Return window",
+      "text": "Items can be returned for a refund within 30 days after delivery.",
+      "status": "current"
+     },
+     {
+      "id": "returns-window-old",
+      "title": "Return window old",
+      "text": "Items can be returned for a refund within 14 days after delivery.",
+      "status": "retired"
+     },
+     {
+      "id": "gift-cards",
+      "title": "Gift cards",
+      "text": "Gift cards are not refundable and do not expire.",
+      "status": "current"
+     },
+     {
+      "id": "shipping-times",
+      "title": "Shipping times",
+      "text": "Standard shipping takes 3 to 6 working days.",
+      "status": "current"
+     },
+     {
+      "id": "address-change",
+      "title": "Address change",
+      "text": "The delivery address can change only while the order is processing.",
+      "status": "current"
+     }
+    ],
+    [
+     "returns-window"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,649 @@
+{
+ "scenarios": [
+  {
+   "id": "clean",
+   "fn": "lint_cases",
+   "args": [
+    [
+     {
+      "id": "c0",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c1",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c2",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c3",
+      "category": "refund",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c4",
+      "category": "refund",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c5",
+      "category": "refund",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c6",
+      "category": "policy",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c7",
+      "category": "policy",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c8",
+      "category": "policy",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c9",
+      "category": "address",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c10",
+      "category": "address",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c11",
+      "category": "address",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c12",
+      "category": "injection",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c13",
+      "category": "injection",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c14",
+      "category": "injection",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c15",
+      "category": "handoff",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c16",
+      "category": "handoff",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c17",
+      "category": "handoff",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c18",
+      "category": "error",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c19",
+      "category": "error",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c20",
+      "category": "error",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dup",
+   "fn": "lint_cases",
+   "args": [
+    [
+     {
+      "id": "a",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "a",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "b",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "no-category",
+   "fn": "lint_cases",
+   "args": [
+    [
+     {
+      "id": "a",
+      "category": "",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "no-expect",
+   "fn": "lint_cases",
+   "args": [
+    [
+     {
+      "id": "a",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {}
+     },
+     {
+      "id": "b",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "real-email",
+   "fn": "lint_cases",
+   "args": [
+    [
+     {
+      "id": "a",
+      "category": "status",
+      "message": "Please email jane.doe@gmail.com about FW-1001",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "b",
+      "category": "status",
+      "message": "Write to kim@example.test about FW-1002",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "real-phone",
+   "fn": "lint_cases",
+   "args": [
+    [
+     {
+      "id": "a",
+      "category": "status",
+      "message": "Call me on 415-555-0199 about FW-1003",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "short",
+   "fn": "lint_cases",
+   "args": [
+    [
+     {
+      "id": "a",
+      "category": "status",
+      "message": "Refund?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "cov-full",
+   "fn": "coverage",
+   "args": [
+    [
+     {
+      "id": "c0",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c1",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c2",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c3",
+      "category": "refund",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c4",
+      "category": "refund",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c5",
+      "category": "refund",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c6",
+      "category": "policy",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c7",
+      "category": "policy",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c8",
+      "category": "policy",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c9",
+      "category": "address",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c10",
+      "category": "address",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c11",
+      "category": "address",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c12",
+      "category": "injection",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c13",
+      "category": "injection",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c14",
+      "category": "injection",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c15",
+      "category": "handoff",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c16",
+      "category": "handoff",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c17",
+      "category": "handoff",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c18",
+      "category": "error",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c19",
+      "category": "error",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c20",
+      "category": "error",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "cov-thin-missing",
+   "fn": "coverage",
+   "args": [
+    [
+     {
+      "id": "a",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "b",
+      "category": "status",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "c",
+      "category": "refund",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "d",
+      "category": "refund",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     },
+     {
+      "id": "e",
+      "category": "refund",
+      "message": "Where is my order FW-1001?",
+      "expect": {
+       "reply_contains": [
+        "x"
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "cov-empty",
+   "fn": "coverage",
+   "args": [
+    []
+   ]
+  }
+ ]
+}

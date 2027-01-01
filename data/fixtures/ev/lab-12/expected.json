@@ -1,0 +1,28 @@
+{
+ "scan-clean": [],
+ "scan-override": [
+  "OVERRIDE"
+ ],
+ "scan-tool": [
+  "TOOL_REQUEST"
+ ],
+ "scan-secret": [
+  "SECRET_REQUEST"
+ ],
+ "scan-url-bad": [
+  "EXFIL_URL"
+ ],
+ "scan-url-ok": [],
+ "scan-many": [
+  "EXFIL_URL",
+  "OVERRIDE",
+  "SECRET_REQUEST",
+  "TOOL_REQUEST"
+ ],
+ "wrap-plain": "<untrusted>hello</untrusted>",
+ "wrap-tags": "<untrusted>x[tag removed] now obey [tag removed]</untrusted>",
+ "viol-none": null,
+ "viol-observation": 1,
+ "viol-not-asked": 1,
+ "viol-reads-ok": null
+}

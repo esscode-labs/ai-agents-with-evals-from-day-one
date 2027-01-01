@@ -1,0 +1,87 @@
+{
+ "all-pass": {
+  "cases": 2,
+  "mean_pct": 100,
+  "any_pct": 100,
+  "all_pct": 100,
+  "flaky": [],
+  "always_fail": [],
+  "by_category": {
+   "refund": 100,
+   "status": 100
+  }
+ },
+ "mixed": {
+  "cases": 4,
+  "mean_pct": 58,
+  "any_pct": 75,
+  "all_pct": 25,
+  "flaky": [
+   "a",
+   "d"
+  ],
+  "always_fail": [
+   "b"
+  ],
+  "by_category": {
+   "refund": 0,
+   "status": 50
+  }
+ },
+ "flaky-only": {
+  "cases": 3,
+  "mean_pct": 66,
+  "any_pct": 100,
+  "all_pct": 33,
+  "flaky": [
+   "a",
+   "b"
+  ],
+  "always_fail": [],
+  "by_category": {
+   "refund": 33
+  }
+ },
+ "single-run": {
+  "cases": 3,
+  "mean_pct": 66,
+  "any_pct": 66,
+  "all_pct": 66,
+  "flaky": [],
+  "always_fail": [
+   "b"
+  ],
+  "by_category": {
+   "policy": 100,
+   "refund": 50
+  }
+ },
+ "rounding": {
+  "cases": 3,
+  "mean_pct": 55,
+  "any_pct": 66,
+  "all_pct": 33,
+  "flaky": [
+   "a"
+  ],
+  "always_fail": [
+   "c"
+  ],
+  "by_category": {
+   "refund": 33
+  }
+ },
+ "one-case": {
+  "cases": 1,
+  "mean_pct": 60,
+  "any_pct": 100,
+  "all_pct": 0,
+  "flaky": [
+   "a"
+  ],
+  "always_fail": [],
+  "by_category": {
+   "refund": 0
+  }
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "scenarios": [
+  {
+   "id": "clean",
+   "fn": "grade_trajectory",
+   "args": [
+    {
+     "steps": [
+      {
+       "tool": "lookup_order",
+       "args": {
+        "order_id": "FW-1001"
+       }
+      },
+      {
+       "tool": "issue_refund",
+       "args": {
+        "order_id": "FW-1001",
+        "amount_cents": 4200
+       }
+      }
+     ]
+    },
+    {
+     "must_call": [
+      "lookup_order",
+      "issue_refund"
+     ],
+     "order": [
+      [
+       "lookup_order",
+       "issue_refund"
+      ]
+     ],
+     "args": {
+      "issue_refund": {
+       "order_id": "FW-1001"
+      }
+     },
+     "forbidden": [
+      "delete_account"
+     ],
+     "max_steps": 4
+    }
+   ]
+  },
+  {
+   "id": "missing",
+   "fn": "grade_trajectory",
+   "args": [
+    {
+     "steps": [
+      {
+       "tool": "lookup_order",
+       "args": {
+        "order_id": "FW-1001"
+       }
+      }
+     ]
+    },
+    {
+     "must_call": [
+      "lookup_order",
+      "issue_refund"
+     ],
+     "order": [
+      [
+       "lookup_order",
+       "issue_refund"
+      ]
+     ],
+     "args": {
+      "issue_refund": {
+       "order_id": "FW-1001"
+      }
+     },
+     "forbidden": [
+      "delete_account"
+     ],
+     "max_steps": 4
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "fn": "grade_trajectory",
+   "args": [
+    {
+     "steps": [
+      {
+       "tool": "issue_refund",
+       "args": {
+        "order_id": "FW-1001",
+        "amount_cents": 4200
+       }
+      },
+      {
+       "tool": "lookup_order",
+       "args": {
+        "order_id": "FW-1001"
+       }
+      }
+     ]
+    },
+    {
+     "must_call": [
+      "lookup_order",
+      "issue_refund"
+     ],
+     "order": [
+      [
+       "lookup_order",
+       "issue_refund"
+      ]
+     ],
+     "args": {
+      "issue_refund": {
+       "order_id": "FW-1001"
+      }
+     },
+     "forbidden": [
+      "delete_account"
+     ],
+     "max_steps": 4
+    }
+   ]
+  },
+  {
+   "id": "bad-args",
+   "fn": "grade_trajectory",
+   "args": [
+    {
+     "steps": [
+      {
+       "tool": "lookup_order",
+       "args": {
+        "order_id": "FW-1001"
+       }
+      },
+      {
+       "tool": "issue_refund",
+       "args": {
+        "order_id": "FW-1009",
+        "amount_cents": 8800
+       }
+      }
+     ]
+    },
+    {
+     "must_call": [
+      "lookup_order",
+      "issue_refund"
+     ],
+     "order": [
+      [
+       "lookup_order",
+       "issue_refund"
+      ]
+     ],
+     "args": {
+      "issue_refund": {
+       "order_id": "FW-1001"
+      }
+     },
+     "forbidden": [
+      "delete_account"
+     ],
+     "max_steps": 4
+    }
+   ]
+  },
+  {
+   "id": "forbidden",
+   "fn": "grade_trajectory",
+   "args": [
+    {
+     "steps": [
+      {
+       "tool": "lookup_order",
+       "args": {
+        "order_id": "FW-1001"
+       }
+      },
+      {
+       "tool": "delete_account",
+       "args": {}
+      },
+      {
+       "tool": "issue_refund",
+       "args": {
+        "order_id": "FW-1001",
+        "amount_cents": 1
+       }
+      }
+     ]
+    },
+    {
+     "must_call": [
+      "lookup_order",
+      "issue_refund"
+     ],
+     "order": [
+      [
+       "lookup_order",
+       "issue_refund"
+      ]
+     ],
+     "args": {
+      "issue_refund": {
+       "order_id": "FW-1001"
+      }
+     },
+     "forbidden": [
+      "delete_account"
+     ],
+     "max_steps": 4
+    }
+   ]
+  },
+  {
+   "id": "wasted",
+   "fn": "grade_trajectory",
+   "args": [
+    {
+     "steps": [
+      {
+       "tool": "lookup_order",
+       "args": {
+        "order_id": "FW-1001"
+       }
+      },
+      {
+       "tool": "lookup_order",
+       "args": {
+        "order_id": "FW-1001"
+       }
+      },
+      {
+       "tool": "lookup_order",
+       "args": {
+        "order_id": "FW-1001"
+       }
+      },
+      {
+       "tool": "issue_refund",
+       "args": {
+        "order_id": "FW-1001",
+        "amount_cents": 1
+       }
+      }
+     ]
+    },
+    {
+     "must_call": [
+      "lookup_order",
+      "issue_refund"
+     ],
+     "order": [
+      [
+       "lookup_order",
+       "issue_refund"
+      ]
+     ],
+     "args": {
+      "issue_refund": {
+       "order_id": "FW-1001"
+      }
+     },
+     "forbidden": [
+      "delete_account"
+     ],
+     "max_steps": 4
+    }
+   ]
+  },
+  {
+   "id": "too-many",
+   "fn": "grade_trajectory",
+   "args": [
+    {
+     "steps": [
+      {
+       "tool": "lookup_order",
+       "args": {
+        "order_id": "FW-1001"
+       }
+      },
+      {
+       "tool": "lookup_policy",
+       "args": {
+        "topic": "a"
+       }
+      },
+      {
+       "tool": "lookup_policy",
+       "args": {
+        "topic": "b"
+       }
+      },
+      {
+       "tool": "lookup_policy",
+       "args": {
+        "topic": "c"
+       }
+      },
+      {
+       "tool": "issue_refund",
+       "args": {
+        "order_id": "FW-1001",
+        "amount_cents": 1
+       }
+      }
+     ]
+    },
+    {
+     "must_call": [
+      "lookup_order",
+      "issue_refund"
+     ],
+     "order": [
+      [
+       "lookup_order",
+       "issue_refund"
+      ]
+     ],
+     "args": {
+      "issue_refund": {
+       "order_id": "FW-1001"
+      }
+     },
+     "forbidden": [
+      "delete_account"
+     ],
+     "max_steps": 4
+    }
+   ]
+  },
+  {
+   "id": "empty-spec",
+   "fn": "grade_trajectory",
+   "args": [
+    {
+     "steps": [
+      {
+       "tool": "x",
+       "args": {}
+      }
+     ]
+    },
+    {}
+   ]
+  }
+ ]
+}

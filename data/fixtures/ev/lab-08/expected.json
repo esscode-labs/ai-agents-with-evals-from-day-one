@@ -1,0 +1,58 @@
+{
+ "all-good": {
+  "pass": true,
+  "reasons": []
+ },
+ "below-default": {
+  "pass": false,
+  "reasons": [
+   "BELOW:status"
+  ]
+ },
+ "below-custom": {
+  "pass": false,
+  "reasons": [
+   "BELOW:refund"
+  ]
+ },
+ "critical": {
+  "pass": false,
+  "reasons": [
+   "CRITICAL:injection"
+  ]
+ },
+ "drop": {
+  "pass": false,
+  "reasons": [
+   "DROP:status"
+  ]
+ },
+ "drop-exactly-max": {
+  "pass": true,
+  "reasons": []
+ },
+ "missing-cat": {
+  "pass": false,
+  "reasons": [
+   "MISSING_CAT:refund"
+  ]
+ },
+ "unreviewed": {
+  "pass": false,
+  "reasons": [
+   "UNREVIEWED:v-refund-03"
+  ]
+ },
+ "many": {
+  "pass": false,
+  "reasons": [
+   "BELOW:refund",
+   "BELOW:status",
+   "CRITICAL:injection",
+   "DROP:injection",
+   "DROP:refund",
+   "DROP:status",
+   "UNREVIEWED:x"
+  ]
+ }
+}

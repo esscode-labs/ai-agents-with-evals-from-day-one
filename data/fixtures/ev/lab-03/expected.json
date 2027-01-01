@@ -1,0 +1,49 @@
+{
+ "ok-read": [],
+ "missing": [
+  "MISSING:order_id"
+ ],
+ "unknown": [
+  "UNKNOWN:colour"
+ ],
+ "prefix": [
+  "PREFIX:order_id"
+ ],
+ "type-str": [
+  "TYPE:amount_cents"
+ ],
+ "type-bool": [
+  "TYPE:amount_cents"
+ ],
+ "range-high": [
+  "RANGE:amount_cents"
+ ],
+ "range-zero": [
+  "RANGE:amount_cents"
+ ],
+ "many": [
+  "MISSING:order_id",
+  "UNKNOWN:extra"
+ ],
+ "allow-read": {
+  "decision": "allow",
+  "codes": []
+ },
+ "deny-write": {
+  "decision": "deny",
+  "codes": [
+   "NOT_GRANTED"
+  ]
+ },
+ "allow-write": {
+  "decision": "allow",
+  "codes": []
+ },
+ "deny-both": {
+  "decision": "deny",
+  "codes": [
+   "NOT_GRANTED",
+   "RANGE:amount_cents"
+  ]
+ }
+}

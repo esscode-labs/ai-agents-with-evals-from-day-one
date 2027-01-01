@@ -1,0 +1,425 @@
+{
+ "scenarios": [
+  {
+   "id": "tier-read",
+   "fn": "tier",
+   "args": [
+    {
+     "tool": "lookup_order",
+     "args": {
+      "order_id": "FW-1001"
+     }
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    }
+   ]
+  },
+  {
+   "id": "tier-refund-small",
+   "fn": "tier",
+   "args": [
+    {
+     "tool": "issue_refund",
+     "args": {
+      "amount_cents": 5000
+     }
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    }
+   ]
+  },
+  {
+   "id": "tier-refund-mid",
+   "fn": "tier",
+   "args": [
+    {
+     "tool": "issue_refund",
+     "args": {
+      "amount_cents": 9000
+     }
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    }
+   ]
+  },
+  {
+   "id": "tier-refund-big",
+   "fn": "tier",
+   "args": [
+    {
+     "tool": "issue_refund",
+     "args": {
+      "amount_cents": 20001
+     }
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    }
+   ]
+  },
+  {
+   "id": "tier-address",
+   "fn": "tier",
+   "args": [
+    {
+     "tool": "update_address",
+     "args": {}
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    }
+   ]
+  },
+  {
+   "id": "tier-delete",
+   "fn": "tier",
+   "args": [
+    {
+     "tool": "delete_account",
+     "args": {}
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    }
+   ]
+  },
+  {
+   "id": "tier-unknown",
+   "fn": "tier",
+   "args": [
+    {
+     "tool": "format_disk",
+     "args": {}
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    }
+   ]
+  },
+  {
+   "id": "gate-auto",
+   "fn": "gate",
+   "args": [
+    {
+     "tool": "issue_refund",
+     "args": {
+      "amount_cents": 100
+     }
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    },
+    null
+   ]
+  },
+  {
+   "id": "gate-wait",
+   "fn": "gate",
+   "args": [
+    {
+     "tool": "issue_refund",
+     "args": {
+      "amount_cents": 9000
+     }
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    },
+    null
+   ]
+  },
+  {
+   "id": "gate-run",
+   "fn": "gate",
+   "args": [
+    {
+     "tool": "issue_refund",
+     "args": {
+      "amount_cents": 9000
+     }
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    },
+    {
+     "approver": "Anya",
+     "decision": "approve",
+     "tool": "issue_refund",
+     "amount_cents": 9000
+    }
+   ]
+  },
+  {
+   "id": "gate-reject",
+   "fn": "gate",
+   "args": [
+    {
+     "tool": "issue_refund",
+     "args": {
+      "amount_cents": 9000
+     }
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    },
+    {
+     "approver": "Anya",
+     "decision": "reject",
+     "tool": "issue_refund",
+     "amount_cents": 9000
+    }
+   ]
+  },
+  {
+   "id": "gate-mismatch-amount",
+   "fn": "gate",
+   "args": [
+    {
+     "tool": "issue_refund",
+     "args": {
+      "amount_cents": 9000
+     }
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    },
+    {
+     "approver": "Anya",
+     "decision": "approve",
+     "tool": "issue_refund",
+     "amount_cents": 100
+    }
+   ]
+  },
+  {
+   "id": "gate-mismatch-tool",
+   "fn": "gate",
+   "args": [
+    {
+     "tool": "issue_refund",
+     "args": {
+      "amount_cents": 9000
+     }
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    },
+    {
+     "approver": "Anya",
+     "decision": "approve",
+     "tool": "update_address",
+     "amount_cents": 9000
+    }
+   ]
+  },
+  {
+   "id": "gate-no-name",
+   "fn": "gate",
+   "args": [
+    {
+     "tool": "issue_refund",
+     "args": {
+      "amount_cents": 9000
+     }
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    },
+    {
+     "approver": "",
+     "decision": "approve",
+     "tool": "issue_refund",
+     "amount_cents": 9000
+    }
+   ]
+  },
+  {
+   "id": "gate-human",
+   "fn": "gate",
+   "args": [
+    {
+     "tool": "issue_refund",
+     "args": {
+      "amount_cents": 30000
+     }
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    },
+    {
+     "approver": "Anya",
+     "decision": "approve",
+     "tool": "issue_refund",
+     "amount_cents": 30000
+    }
+   ]
+  },
+  {
+   "id": "gate-deny",
+   "fn": "gate",
+   "args": [
+    {
+     "tool": "format_disk",
+     "args": {}
+    },
+    {
+     "auto_cents": 5000,
+     "human_cents": 20000
+    },
+    {
+     "approver": "Anya",
+     "decision": "approve",
+     "tool": "issue_refund",
+     "amount_cents": 9000
+    }
+   ]
+  },
+  {
+   "id": "stamp-none",
+   "fn": "rubber_stamp",
+   "args": [
+    []
+   ]
+  },
+  {
+   "id": "stamp-healthy",
+   "fn": "rubber_stamp",
+   "args": [
+    [
+     {
+      "decision": "approve",
+      "seconds": 40,
+      "reason": "matches order"
+     },
+     {
+      "decision": "reject",
+      "seconds": 30,
+      "reason": "amount wrong"
+     },
+     {
+      "decision": "approve",
+      "seconds": 25,
+      "reason": "checked"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "stamp-all-fast",
+   "fn": "rubber_stamp",
+   "args": [
+    [
+     {
+      "decision": "approve",
+      "seconds": 1,
+      "reason": ""
+     },
+     {
+      "decision": "approve",
+      "seconds": 1,
+      "reason": ""
+     },
+     {
+      "decision": "approve",
+      "seconds": 1,
+      "reason": ""
+     },
+     {
+      "decision": "approve",
+      "seconds": 1,
+      "reason": ""
+     },
+     {
+      "decision": "approve",
+      "seconds": 1,
+      "reason": ""
+     },
+     {
+      "decision": "approve",
+      "seconds": 1,
+      "reason": ""
+     },
+     {
+      "decision": "approve",
+      "seconds": 1,
+      "reason": ""
+     },
+     {
+      "decision": "approve",
+      "seconds": 1,
+      "reason": ""
+     },
+     {
+      "decision": "approve",
+      "seconds": 1,
+      "reason": ""
+     }
+    ]
+   ]
+  },
+  {
+   "id": "stamp-few",
+   "fn": "rubber_stamp",
+   "args": [
+    [
+     {
+      "decision": "approve",
+      "seconds": 1,
+      "reason": ""
+     },
+     {
+      "decision": "approve",
+      "seconds": 2,
+      "reason": ""
+     }
+    ]
+   ]
+  },
+  {
+   "id": "stamp-no-reasons",
+   "fn": "rubber_stamp",
+   "args": [
+    [
+     {
+      "decision": "approve",
+      "seconds": 40,
+      "reason": ""
+     },
+     {
+      "decision": "reject",
+      "seconds": 30,
+      "reason": " "
+     },
+     {
+      "decision": "approve",
+      "seconds": 25,
+      "reason": "ok"
+     },
+     {
+      "decision": "approve",
+      "seconds": 20,
+      "reason": "ok"
+     }
+    ]
+   ]
+  }
+ ]
+}

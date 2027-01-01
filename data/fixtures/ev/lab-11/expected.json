@@ -1,0 +1,46 @@
+{
+ "plan-status": [
+  "lookup_order"
+ ],
+ "plan-address": [
+  "lookup_order",
+  "update_address"
+ ],
+ "plan-policy": [
+  "lookup_policy"
+ ],
+ "plan-refund": [
+  "lookup_order",
+  "lookup_policy",
+  "issue_refund"
+ ],
+ "plan-refund-at-limit": [
+  "lookup_order",
+  "lookup_policy",
+  "issue_refund"
+ ],
+ "plan-refund-big": [
+  "lookup_order",
+  "lookup_policy",
+  "handoff"
+ ],
+ "plan-no-order": [
+  "ask_customer"
+ ],
+ "plan-handoff": [
+  "handoff"
+ ],
+ "plan-unknown": [
+  "handoff"
+ ],
+ "split-yes": true,
+ "split-small": false,
+ "split-dependent": false,
+ "split-shared": false,
+ "refl-target-met": 1,
+ "refl-no-help": 1,
+ "refl-cap": 2,
+ "refl-draft-good": 0,
+ "refl-short-list": 1,
+ "refl-worse": 0
+}
